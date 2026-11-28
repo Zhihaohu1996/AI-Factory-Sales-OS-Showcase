@@ -1,0 +1,110 @@
+{
+ "benchmark": "B1-V2 Phase A",
+ "date": "2026-11-27",
+ "author": "Zhihao Hu",
+ "status": "NON_BLINDED_SYNTHETIC_DEVELOPMENT_EVALUATION",
+ "not": [
+  "held-out accuracy",
+  "production qualification",
+  "performance on real catalogues"
+ ],
+ "independent_review": {
+  "recomputed": [
+   "principal recognition metrics from frozen outputs and synthetic truth",
+   "resource measurements and per-page stage timing summaries"
+  ],
+  "not_rerun": [
+   "GPU inference",
+   "OCR inference",
+   "full crop reconstruction",
+   "complete application test suite"
+  ]
+ },
+ "data": {
+  "logical_pages": 48,
+  "layout_families": 12,
+  "renditions": 96,
+  "kinds": [
+   "vector_pdf",
+   "degraded_jpeg"
+  ],
+  "synthetic": true
+ },
+ "results": {
+  "accuracy_among_agreed": {
+   "correct": 2225,
+   "agreed": 2225,
+   "note": "always read together with coverage"
+  },
+  "correct_agreement_coverage": {
+   "numerator": 2225,
+   "denominator": 3192,
+   "value": 0.697,
+   "target": 0.8,
+   "met": false,
+   "normal_pdf": [
+    1230,
+    1496
+   ],
+   "garbled_text_layer_pdf": [
+    64,
+    100
+   ],
+   "degraded_jpeg": [
+    931,
+    1596
+   ]
+  },
+  "wrong_agreed_codes": 0,
+  "wrong_agreed_numeric_values": 0,
+  "expected_rows_found": [
+   616,
+   616
+  ],
+  "extra_candidate_rows_all_in_review": 22,
+  "restrictive_claim_recall": [
+   228,
+   228
+  ],
+  "restrictive_claim_precision": [
+   230,
+   292
+  ],
+  "final_claim_loosening": 0,
+  "evidence_completeness": [
+   3135,
+   3159
+  ],
+  "channel_d_source_text_evidence": 0.913,
+  "channel_v_evidence_geometry": 0.987,
+  "fields_missing_without_review_item": 3,
+  "determinism": {
+   "preparation_and_caller": "byte-identical over 3 runs",
+   "channel_d": "identical over 3 runs only after removing the embedded timing/memory block (declared exclusion); 0/96 byte-identical",
+   "model_stage_12_input_subset_3_runs": 1.0
+  },
+  "warm_page_p95_s": 65.369,
+  "warm_page_p95_target_s": 60,
+  "model_share_of_warm_time": 0.926,
+  "peak_gpu_mib": 7067,
+  "min_host_free_ram_mb": 9635.9,
+  "failure_injection": {
+   "as_expected": 14,
+   "cases": 15,
+   "note": "the one failed case is a mis-specified expectation for an active-content PDF processed normally by design; its 25 agreed fields were correct"
+  }
+ },
+ "integrity_findings": [
+  "completion-seal validation does not yet reject every incomplete or malformed seal (the genuine full-run seal verified); stricter validation planned before final qualification",
+  "frozen evaluator stale-outcome defect: 6 cases, no change to the headline scores"
+ ],
+ "reported_backend_tests": {
+  "passed": 2900,
+  "skipped": 38,
+  "failures": 0,
+  "errors": 0,
+  "source": "the project's own run; not independently re-run"
+ },
+ "hardware": "one workstation, 16 GB laptop GPU, 32 GB RAM",
+ "real_catalogue_qualification": "not yet performed under this benchmark protocol"
+}

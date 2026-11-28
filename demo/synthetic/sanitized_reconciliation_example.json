@@ -1,0 +1,186 @@
+{
+ "_about": "SANITIZED, REDUCED EXAMPLE derived from one synthetic test page (a degraded JPEG of a synthetic catalogue page). It is not the complete internal output format: run identities, execution metadata, verifier details, candidate inventories and validator internals are removed, and only selected fields are shown. Boxes are in the OCR channel's page frame (points). Product codes and names are synthetic.",
+ "status": "UNVERIFIED_NOT_AUTHORIZED",
+ "authority": "NONE",
+ "product_row": {
+  "product_size": {
+   "state": "AGREED_UNVERIFIED",
+   "cause": null,
+   "value": {
+    "axes": [
+     "UNLABELLED",
+     "UNLABELLED",
+     "UNLABELLED"
+    ],
+    "values": [
+     "33.3",
+     "43.8",
+     "25.1"
+    ]
+   },
+   "unit": "cm",
+   "channel_d": {
+    "raw_text": "33.3×43.8×25.1",
+    "status": "READ",
+    "value": {
+     "axes": [
+      "UNLABELLED",
+      "UNLABELLED",
+      "UNLABELLED"
+     ],
+     "values": [
+      "33.3",
+      "43.8",
+      "25.1"
+     ]
+    },
+    "unit": "cm"
+   },
+   "channel_v": {
+    "raw_text": "33.3x43.8x25.1",
+    "status": "READ",
+    "header_text": "Product Size(cm) 产品尺寸"
+   },
+   "evidence": {
+    "page": 0,
+    "channel_d_box": [
+     192.29,
+     134.98,
+     258.29,
+     148.08
+    ],
+    "channel_v_region": [
+     193.04,
+     135.55,
+     261.4,
+     147.46
+    ]
+   },
+   "_note": "Both channels read the size; the printed separators differ (x / ×), the published normaliser gives identical values and unit, and the evidence regions overlap: agreed, still unverified until a person confirms it."
+  },
+  "model_code": {
+   "state": "NEEDS_REVIEW",
+   "cause": "OCR_ONLY_CODE_REVIEW_POLICY",
+   "channel_d": {
+    "raw_text": "SY-2088L",
+    "status": "READ",
+    "value": "SY-2088L",
+    "unit": null
+   },
+   "channel_v": {
+    "raw_text": "SY-2088L",
+    "status": "READ",
+    "header_text": "Code 型号"
+   },
+   "evidence": {
+    "page": 0,
+    "channel_d_box": [
+     191.66,
+     102.38,
+     235.1,
+     115.92
+    ],
+    "channel_v_region": [
+     192.35,
+     101.57,
+     231.93,
+     113.39
+    ]
+   },
+   "_note": "Both channels read the same code, but on the OCR side only OCR read it (no usable text layer on a scan), so a fixed policy keeps it for human review."
+  },
+  "name": {
+   "state": "NEEDS_REVIEW",
+   "cause": "CHANNEL_D_UNRESOLVED",
+   "channel_d": {
+    "raw_text": "方形合成餐盘盖",
+    "status": "UNRESOLVED",
+    "value": {
+     "en": null,
+     "zh": "方形合成餐盘盖"
+    },
+    "unit": null
+   },
+   "channel_v": {
+    "raw_text": "方形合成餐盘盖",
+    "status": "READ",
+    "header_text": "Name 名称"
+   },
+   "evidence": {
+    "page": 0,
+    "channel_d_box": [
+     192.0,
+     118.42,
+     252.67,
+     131.66
+    ],
+    "channel_v_region": [
+     192.69,
+     117.79,
+     261.06,
+     130.19
+    ]
+   },
+   "_note": "The OCR channel could not resolve the cell; the vision channel's reading alone is never enough."
+  },
+  "colour": {
+   "state": "NEEDS_REVIEW",
+   "cause": "CHANNEL_D_UNRESOLVED",
+   "channel_d": {
+    "raw_text": "Blue, Green, Red 蓝色、绿色、红色",
+    "status": "UNRESOLVED",
+    "value": {
+     "colours": [
+      "Blue",
+      "Green",
+      "Red"
+     ],
+     "colours_zh": [
+      "蓝色",
+      "绿色",
+      "红色"
+     ]
+    },
+    "unit": null
+   },
+   "channel_v": {
+    "raw_text": "Blue, Green, Red 蓝色、绿色、红色",
+    "status": "READ",
+    "header_text": "Colour 颜色"
+   },
+   "evidence": {
+    "page": 0,
+    "channel_d_box": [
+     192.62,
+     150.58,
+     326.3,
+     164.26
+    ],
+    "channel_v_region": [
+     193.34,
+     149.15,
+     325.53,
+     162.82
+    ]
+   },
+   "_note": "The OCR channel did not resolve this colour cell, so it goes to review (in the development set no colour field was agreed)."
+  }
+ },
+ "claim": {
+  "text": "Lowers the risk of cross-contamination in synthetic kitchens.",
+  "topics": [
+   "HEALTH_HYGIENE"
+  ],
+  "topic_origin": {
+   "HEALTH_HYGIENE": [
+    "V"
+   ]
+  },
+  "bucket": "CERT_HEALTH_FOOD_CONTACT_TEMPERATURE",
+  "provenance": "BOTH",
+  "state": "NEEDS_REVIEW",
+  "certification_applicability": "NOT_INFERRED",
+  "outbound_permission": "NONE",
+  "_note": "Claims are always reviewed; no certification applicability and no outbound permission is ever inferred."
+ }
+}
