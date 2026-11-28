@@ -107,7 +107,7 @@ sequenceDiagram
 **Outputs:**
 - **Records:** the per-stage resource samples, cold and warm timing, and the determinism comparisons are kept with each run.
 - **Run states:** a run that cannot persist reliably is `RUN_FAILED`, and an interrupted one is `RUN_INCOMPLETE`. Neither is offered as complete.
-- **Known gap:** the completion-seal check does not yet reject every incomplete or malformed seal. Stricter validation is planned before final qualification.
+- **Completion check:** malformed or incomplete seals are refused, and a completion record is bound to the run's execution records and stored documents, which can be re-derived independently. Accepted at the source-code and regression-test level; the operational preflight is pending independent acceptance. A complete seal records execution, not qualification or approval.
 
 ## 4. Trust boundaries
 

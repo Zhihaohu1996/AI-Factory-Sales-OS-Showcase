@@ -94,17 +94,20 @@
    "note": "the one failed case is a mis-specified expectation for an active-content PDF processed normally by design; its 25 agreed fields were correct"
   }
  },
- "integrity_findings": [
-  "completion-seal validation does not yet reject every incomplete or malformed seal (the genuine full-run seal verified); stricter validation planned before final qualification",
-  "frozen evaluator stale-outcome defect: 6 cases, no change to the headline scores"
- ],
  "reported_backend_tests": {
-  "passed": 2900,
-  "skipped": 38,
+  "passed": 3016,
+  "skipped": 40,
   "failures": 0,
   "errors": 0,
-  "source": "the project's own run; not independently re-run"
+  "source": "the project's latest own run, after the integrity corrections; not independently re-run"
  },
  "hardware": "one workstation, 16 GB laptop GPU, 32 GB RAM",
- "real_catalogue_qualification": "not yet performed under this benchmark protocol"
+ "real_catalogue_qualification": "not yet performed under this benchmark protocol",
+ "evaluation_integrity": {
+  "evaluator_defect": "corrected; independently accepted at the source-code and regression-test level; offline re-evaluation of the stored Phase A outputs changed no reported figure",
+  "earlier_stages": "the project's offline re-evaluation reported no change caused by the corrected evaluator; reviewed, not independently re-run in full",
+  "completion_check": "malformed or incomplete seals refused; completion record bound to execution records and stored documents, with independent re-derivation; independently accepted at the source-code and regression-test level",
+  "operational_preflight": "pending independent acceptance",
+  "meaning_of_complete": "execution complete and records consistent; not recognition qualification"
+ }
 }

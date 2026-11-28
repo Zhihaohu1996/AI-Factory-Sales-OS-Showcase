@@ -79,7 +79,7 @@
 | Warm page time, p95 (sum of measured sequential stage times) | **65.369 s** (target 60 s, **not met**) |
 | Peak whole-GPU memory / minimum host free RAM | 7,067 MiB / 9,635.9 MB |
 | Failure-injection cases behaving as expected | 14 / 15 (the 15th: an expectation written too strictly; see the benchmark document) |
-| Backend test suite (reported by the project's own run) | 2,900 passed, 38 skipped, 0 failures, 0 errors |
+| Backend test suite (latest project run, after the integrity corrections) | 3,016 passed, 40 skipped, 0 failures, 0 errors |
 
 Full results, denominators and caveats: [docs/BENCHMARK_PHASE_A.md](docs/BENCHMARK_PHASE_A.md).
 
@@ -92,9 +92,10 @@ Full results, denominators and caveats: [docs/BENCHMARK_PHASE_A.md](docs/BENCHMA
 - Channel D source-text evidence matching about 91.3 % and Channel V evidence geometry about 98.7 %;
 - 3 silently missing fields.
 
-**Evaluation integrity findings, to be corrected before the next evaluation stage:**
-- **Pipeline completion seal:** it is implemented, and the genuine full-run seal was verified. Its validation does not yet reject every incomplete or malformed seal, so such a seal could be misreported instead of being cleanly refused. Stricter structural validation, with tests, is planned before final qualification and before the held-out evaluation.
-- **Evaluator defect:** the frozen metric code can give one class of skipped field the previous field's outcome. Six cases occur in the full run, all with no change to the headline scores.
+**Evaluation integrity (development stage):**
+- **Evaluator defect, corrected:** every field is now scored from its own output. The correction was independently accepted at the source-code and regression-test level. Re-evaluating the stored Phase A outputs offline, with no new inference, changed no reported figure. The project's own offline re-evaluation of earlier development stages reported no change caused by the corrected evaluator; that re-evaluation was not independently re-run in full.
+- **Completion check, corrected and extended:** malformed or incomplete completion seals are refused, and a completion record is now bound to the run's execution records and stored documents, with an independent re-derivation of the stored outputs. This was independently accepted at the source-code and regression-test level. **An operational preflight with actual local inference is pending independent acceptance.**
+- **What "complete" means:** a complete run means the pipeline executed completely and its records are consistent. It is not a recognition qualification.
 
 **Scope:**
 - **Synthetic and non-blinded:** no held-out set and no real catalogue page has been evaluated yet; real-catalogue qualification has not been performed under this benchmark protocol.
@@ -151,8 +152,8 @@ benchmark/       Phase A headline results (JSON)
 
 See [docs/ROADMAP.md](docs/ROADMAP.md).
 - **Next for recognition:**
-  1. correct the evaluation-integrity findings above;
-  2. a sealed held-out evaluation (Phase B);
+  1. complete the operational preflight of the corrected evaluation pipeline;
+  2. a sealed held-out evaluation (Phase B), with an independent data custodian and human review of claim labels, after separate authorization;
   3. human-verified real-page evaluation.
 - **Next for the product:** a reviewer workbench that groups review tasks.
 - **Later:** quotations, orders and manufacturing modules.

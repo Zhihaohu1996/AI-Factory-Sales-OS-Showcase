@@ -21,7 +21,7 @@ This page describes the controls as implemented and tested in the development sy
 ## Evidence and integrity
 - **Evidence on every agreed value:** the input hash, page index, page-image hash, the boxes from both channels and the normaliser version.
 - **Manifests and seal:** frozen-output manifests use canonical JSON SHA-256 digests, and the pipeline completion seal is written last.
-- **Known gap:** seal validation does not yet reject every incomplete or malformed seal, so such a seal could be misreported instead of cleanly refused. Stricter validation is planned before final qualification.
+- **Completion check:** malformed or incomplete seals are refused, and the completion record is bound to the run's execution records and stored documents. Accepted at the source-code and regression-test level; the operational preflight is pending independent acceptance.
 - **Platform records:** the platform's audit log is append-only with batch seals. Approvals bind to content hashes, and side effects use an outbox with idempotency keys.
 
 ## Data protection in this showcase

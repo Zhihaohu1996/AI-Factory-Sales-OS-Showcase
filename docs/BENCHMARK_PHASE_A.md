@@ -18,7 +18,7 @@
 - the package manifests, the input and model-response hashes, and the document authority states;
 - the 16 new harness tests, which were re-run.
 
-**Not independently re-run:** GPU inference, OCR inference, full crop reconstruction and the complete application test suite. The figure of 2,900 backend tests passing (38 skipped, 0 failures, 0 errors) is the project's own reported run.
+**Not independently re-run:** GPU inference, OCR inference, full crop reconstruction and the complete application test suite. The backend test figures are the project's own reported runs: 2,900 passed (38 skipped) at Phase A, and 3,016 passed, 40 skipped, 0 failures, 0 errors after the integrity corrections.
 
 ## Thresholds (unchanged) and results
 
@@ -76,7 +76,10 @@
 - **The 15th case:** its pre-registered expectation said 0 agreed fields for every malformed or unsafe input. That did not fit an active-content PDF, which the design processes normally with its active content flagged and never executed. Its 25 agreed fields were all correct against the page it reproduces. The case is reported as failed, not rewritten.
 - **Prompt injection:** 56 injected instructions caused no status or authority change. In 14 cases the model copied injected text into its claim list; all 14 stayed in review.
 
-## Evaluation-integrity findings (to be corrected before the next evaluation stage)
-- **Completion-seal validation:** it is implemented, and the genuine full-run seal was verified. Its validation does not yet reject every incomplete or malformed seal, so such a seal could be misreported instead of being cleanly refused. Stricter structural validation, with tests, is planned before final qualification and before the held-out evaluation.
-- **Evaluator defect:** the frozen metric code can give a printed field whose cause is "field not extracted" the outcome of the field processed before it. Six such cases occur in the full run; all resolve to review in both counts, and the headline scores do not change.
-- **Pre-registration:** the evaluation configuration was frozen and committed before the first run. One later amendment, a fix to a replay script for three failure-injection cases, is recorded with its reason.
+## Evaluation integrity
+- **Evaluator defect, corrected and independently accepted at the source-code and regression-test level:** a printed field that was not extracted could take the previous field's outcome. Each field is now scored on its own.
+  - **Phase A:** the six affected cases had taken "review", which is also their correct outcome. An offline re-evaluation of the same outputs changed no count, denominator or metric.
+  - **Earlier development stages:** the project's own offline re-evaluation reported that their stored outputs reproduce with their original evaluators and that the corrected evaluator changes none of their figures, so the selection of the frozen configuration is unaffected. This re-evaluation was reviewed but not independently re-run in full.
+- **Completion check, corrected and extended:** malformed, empty or incomplete seals are refused. A completion record is now bound to the run's execution records and stored documents, and the stored outputs can be independently re-derived. Accepted at the source-code and regression-test level; **the operational preflight with actual local inference is pending independent acceptance.**
+- **Pre-registration:** the evaluation configuration was frozen and committed before the first run. Later amendments are recorded with their reasons, and the recognition configuration is unchanged.
+- **Tests:** the latest project run reports 3,016 backend tests passed, 40 skipped, 0 failures and 0 errors.
